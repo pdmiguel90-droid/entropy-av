@@ -1,0 +1,22 @@
+Package: entropy-av
+Version: 1.2.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Depends: libqt6widgets6, libqt6network6, libqt6sql6, libqt6dbus6, libqt6svg6, libudev1, bubblewrap, strace, curl | wget
+Maintainer: Entropy-AV Team <entropy@entropy-av.com>
+Description: Entropy-AV - Neutralizing digital disorder
+ Entropy-AV is a comprehensive security solution providing real-time
+ protection, USB device scanning, sandbox analysis, and browser
+ integration for download/email protection.
+ .
+ Features:
+  - Real-time USB device monitoring and scanning
+  - 150K+ virus signatures with Aho-Corasick engine
+  - Heuristic analysis for unknown threats
+  - Sandboxed behavioral analysis (bwrap + strace)
+  - Cloud intelligence (VirusTotal, MalwareBazaar)
+  - Process monitoring with auto-termination
+  - Browser extensions for Chrome, Firefox, Thunderbird
+  - Native messaging host for download scanning
+  - Phishing detection in emails

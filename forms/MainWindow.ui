@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1024</width>
+    <height>768</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>900</width>
+    <height>650</height>
+   </size>
+  </property>
+   <property name="windowTitle">
+    <string>ENTROPY-AV</string>
+   </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QHBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QWidget" name="sidebar" native="true">
+       <property name="minimumSize">
+        <size>
+         <width>200</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>200</width>
+         <height>16777215</height>
+        </size>
+       </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>10</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+         <item>
+           <layout class="QHBoxLayout" name="logoLayout">
+            <property name="leftMargin">
+             <number>15</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>15</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+             <item>
+             <widget class="QLabel" name="logoLabel">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>16777215</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background: transparent;</string>
+              </property>
+              <property name="text">
+               <string notr="true"/>
+              </property>
+             </widget>
+            </item>
+           <item>
+            <widget class="QLabel" name="statusDot">
+             <property name="minimumSize">
+              <size>
+               <width>10</width>
+               <height>10</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>10</width>
+               <height>10</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background-color: #2ecc71; border-radius: 5px;</string>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+        <item>
+          <widget class="QListWidget" name="sidebarList">
+           <property name="verticalScrollBarPolicy">
+            <enum>Qt::ScrollBarAlwaysOff</enum>
+           </property>
+           <property name="horizontalScrollBarPolicy">
+            <enum>Qt::ScrollBarAlwaysOff</enum>
+           </property>
+             <item>
+              <property name="text">
+               <string notr="true">Dashboard</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string notr="true">Scan Dashboard</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string notr="true">Scanner</string>
+              </property>
+             </item>
+            <item>
+             <property name="text">
+              <string notr="true">Protection</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string notr="true">Tools</string>
+             </property>
+            </item>
+             <item>
+              <property name="text">
+               <string notr="true">Network</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string notr="true">Sandbox</string>
+              </property>
+             </item>
+            <item>
+             <property name="text">
+              <string notr="true">Logs</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string notr="true">Settings</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string notr="true">About</string>
+             </property>
+            </item>
+           </widget>
+        </item>
+        <item>
+         <widget class="QWidget" name="sidebarFooter" native="true">
+          <layout class="QVBoxLayout" name="footerLayout">
+           <property name="leftMargin">
+            <number>15</number>
+           </property>
+           <property name="topMargin">
+            <number>10</number>
+           </property>
+           <property name="rightMargin">
+            <number>15</number>
+           </property>
+           <property name="bottomMargin">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="sidebarStatusLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #2ecc71; font-weight: bold; font-size: 11px;</string>
+             </property>
+             <property name="text">
+              <string notr="true">Protected</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="sidebarVersionLabel">
+             <property name="styleSheet">
+              <string notr="true">color: #7f8c8d; font-size: 10px;</string>
+             </property>
+             <property name="text">
+              <string notr="true">DB: Unknown</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="pageStack"/>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

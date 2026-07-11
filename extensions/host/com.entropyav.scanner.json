@@ -1,0 +1,8 @@
+{
+  "name": "com.entropyav.scanner",
+  "description": "Entropy-AV Native Messaging Host",
+  "path": "/usr/lib/entropy-av/entropy-av-nmh-wrapper",
+  "type": "stdio",
+  "allowed_extensions": [ "entropy-av@example.com", "entropy-av-tb@example.com" ],
+  "allowed_origins": [ "chrome-extension://pbofjkpckjdkmbfpoajbaknnjpjgldei/" ]
+}

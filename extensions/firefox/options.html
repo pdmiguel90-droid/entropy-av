@@ -1,0 +1,91 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Entropy-AV Web Protection - Options</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 24px; max-width: 480px; background: #1a1a2e; color: #eaeaea; }
+    h1 { color: #f97316; font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+    .shield { width: 28px; height: 28px; }
+    .section { background: #16213e; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid #2a2a4a; }
+    .section h2 { margin: 0 0 1rem; font-size: 1.1rem; color: #fbbf24; }
+    .setting { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #2a2a4a; }
+    .setting:last-child { border-bottom: none; }
+    .setting-info { flex: 1; }
+    .setting-label { font-weight: 500; margin-bottom: 0.25rem; }
+    .setting-desc { font-size: 0.85rem; color: #888; }
+    .toggle { position: relative; width: 52px; height: 28px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #333; border-radius: 28px; transition: .3s; border: 1px solid #444; }
+    .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background: #888; border-radius: 50%; transition: .3s; }
+    .toggle input:checked + .slider { background: linear-gradient(135deg, #22c55e, #16a34a); border-color: #16a34a; }
+    .toggle input:checked + .slider:before { transform: translateX(24px); background: white; }
+    .info-box { background: rgba(249, 115, 22, 0.1); border: 1px solid rgba(249, 115, 22, 0.3); border-radius: 6px; padding: 10px 12px; margin-top: 1rem; font-size: 0.85rem; color: #fbbf24; }
+    .footer { text-align: center; color: #666; font-size: 0.8rem; margin-top: 2rem; }
+    .footer a { color: #f97316; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1><img src="icons/shield_ok.svg" class="shield" alt=""> Entropy-AV Web Protection</h1>
+
+  <div class="section">
+    <h2>Escaneo</h2>
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">Escanear al completar descarga</div>
+        <div class="setting-desc">Analizar automáticamente cada archivo descargado</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="scanOnComplete" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">Verificar URLs sospechosas</div>
+        <div class="setting-desc">Analizar URLs con extensiones peligrosas antes de descargar</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="checkSuspiciousUrls" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Protección Web</h2>
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">Anti-phishing</div>
+        <div class="setting-desc">Detectar formularios de phishing (acción cruzada, homógrafos)</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="antiPhishing" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting">
+      <div class="setting-info">
+        <div class="setting-label">Rating en buscadores</div>
+        <div class="setting-desc">Mostrar icono de seguridad junto a resultados de búsqueda</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="searchRating" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="info-box">
+    Las amenazas detectadas se muestran en el icono de la extensión y en el panel popup.
+  </div>
+
+  <div class="footer">
+    Entropy-AV | Haz clic en el icono de la extensión para ver el panel de actividad
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

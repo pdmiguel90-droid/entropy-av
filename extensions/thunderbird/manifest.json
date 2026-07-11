@@ -1,0 +1,38 @@
+{
+  "manifest_version": 2,
+  "name": "Entropy-AV Mail Protection",
+  "version": "1.2",
+  "description": "Protección contra adjuntos maliciosos y links peligrosos en correos de Thunderbird.",
+  "permissions": [
+    "downloads",
+    "nativeMessaging",
+    "messagesRead",
+    "accountsRead",
+    "storage"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/entropy-av.svg",
+      "96": "icons/entropy-av.svg"
+    },
+    "default_title": "Entropy-AV Mail Protection"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "48": "icons/entropy-av.svg",
+    "96": "icons/entropy-av.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "entropy-av-tb@example.com",
+      "strict_min_version": "78.0"
+    }
+  }
+}

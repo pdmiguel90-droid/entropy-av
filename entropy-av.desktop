@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Entropy-AV
+Comment=Neutralizing digital disorder
+Exec=/usr/bin/entropy-av
+Icon=entropy-av
+Categories=Security;Antivirus;Utility;
+Terminal=false

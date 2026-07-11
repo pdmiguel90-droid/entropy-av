@@ -1,0 +1,32 @@
+<RCC>
+  <qresource prefix="/icons">
+    <file alias="app.svg">icons/entropy-av.svg</file>
+    <file alias="banner.svg">icons/banner.svg</file>
+    <file alias="home.svg">icons/home.svg</file>
+    <file alias="scan.svg">icons/scan.svg</file>
+    <file alias="shield.svg">icons/shield.svg</file>
+    <file alias="tools.svg">icons/tools.svg</file>
+    <file alias="globe.svg">icons/globe.svg</file>
+    <file alias="logs.svg">icons/logs.svg</file>
+    <file alias="gear.svg">icons/gear.svg</file>
+    <file alias="info.svg">icons/info.svg</file>
+    <file alias="sandbox.svg">icons/sandbox.svg</file>
+    <file alias="shield_check.svg">icons/shield_check.svg</file>
+    <file alias="shield_warn.svg">icons/shield_warn.svg</file>
+    <file alias="process.svg">icons/process.svg</file>
+    <file alias="heuristic.svg">icons/heuristic.svg</file>
+    <file alias="cloud.svg">icons/cloud.svg</file>
+    <file alias="threat.svg">icons/threat.svg</file>
+    <file alias="quarantine.svg">icons/quarantine.svg</file>
+    <file alias="signature.svg">icons/signature.svg</file>
+    <file alias="quick_scan.svg">icons/quick_scan.svg</file>
+    <file alias="full_scan.svg">icons/full_scan.svg</file>
+    <file alias="activity.svg">icons/activity.svg</file>
+    <file alias="chrome.svg">icons/chrome.svg</file>
+    <file alias="firefox.svg">icons/firefox.svg</file>
+    <file alias="thunderbird.svg">icons/thunderbird.svg</file>
+  </qresource>
+  <qresource prefix="/help">
+    <file alias="HELP.md">HELP.md</file>
+  </qresource>
+</RCC>

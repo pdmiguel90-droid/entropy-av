@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=all/all;
+Actions=analyze;sandbox;
+
+[Desktop Action analyze]
+Name=Analyze with Entropy-AV
+Icon=entropy-av
+Exec=/usr/bin/entropy-av --scan-file %f
+
+[Desktop Action sandbox]
+Name=Open in Entropy-AV Sandbox
+Icon=entropy-av
+Exec=/usr/bin/entropy-av --sandbox-file %f

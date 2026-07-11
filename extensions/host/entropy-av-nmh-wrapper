@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Entropy-AV Native Messaging Host wrapper
+# This script is invoked by browsers via native messaging
+# It launches the main Entropy-AV binary with --native-host flag
+
+exec /usr/bin/entropy-av --native-host "$@"

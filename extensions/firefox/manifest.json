@@ -1,0 +1,47 @@
+{
+  "manifest_version": 2,
+  "name": "Entropy-AV Web Protection",
+  "version": "1.3",
+  "description": "Protección en tiempo real contra descargas maliciosas, URLs peligrosas, phishing y resultados de búsqueda con rating de seguridad.",
+  "permissions": [
+    "downloads",
+    "nativeMessaging",
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_protection.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/entropy-av.svg",
+      "96": "icons/entropy-av.svg"
+    },
+    "default_title": "Entropy-AV Web Protection"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "48": "icons/entropy-av.svg",
+    "96": "icons/entropy-av.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "entropy-av@example.com",
+      "strict_min_version": "58.0"
+    }
+  }
+}

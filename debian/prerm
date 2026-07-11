@@ -1,0 +1,26 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# prerm script for entropyav
+# Clean up before package removal
+
+set -e
+
+# Remove native messaging host manifests
+rm -f /etc/opt/chrome/native-messaging-hosts/com.entropyav.scanner.json
+rm -f /etc/chromium/native-messaging-hosts/com.entropyav.scanner.json
+rm -f /usr/lib/mozilla/native-messaging-hosts/com.entropyav.scanner.json
+rm -f /usr/lib/firefox/native-messaging-hosts/com.entropyav.scanner.json
+rm -f /usr/lib/thunderbird/native-messaging-hosts/com.entropyav.scanner.json
+
+# Remove Chrome policies
+rm -f /etc/opt/chrome/policies/managed/entropy-av.json
+rm -f /etc/chromium/policies/managed/entropy-av.json
+
+# Remove system extensions
+rm -rf /usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}/entropyav@example.com
+rm -rf /usr/share/mozilla/extensions/{3550f703-e582-4d05-9a08-453d09bdfdc6}/entropyav-tb@example.com
+
+# Remove user installer helper
+rm -f /usr/bin/entropy-av-install-extensions
+
+exit 0

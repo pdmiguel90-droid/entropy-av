@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
+<ui version="4.0">
+ <class>DashboardPage</class>
+ <widget class="QWidget" name="DashboardPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing">0</property>
+   <property name="leftMargin">0</property>
+   <property name="topMargin">0</property>
+   <property name="rightMargin">0</property>
+   <property name="bottomMargin">0</property>
+   <item>
+    <widget class="QWidget" name="headerWidget" native="true">
+     <layout class="QVBoxLayout" name="headerLayout">
+      <property name="spacing">0</property>
+      <property name="leftMargin">0</property>
+      <property name="topMargin">0</property>
+      <property name="rightMargin">0</property>
+      <property name="bottomMargin">0</property>
+      <item>
+       <widget class="QLabel" name="bannerLabel">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>100</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>180</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="contentWidget" native="true">
+     <layout class="QVBoxLayout" name="contentLayout">
+      <property name="spacing">16</property>
+      <property name="leftMargin">32</property>
+      <property name="topMargin">20</property>
+      <property name="rightMargin">32</property>
+      <property name="bottomMargin">20</property>
+      <item>
+       <widget class="QFrame" name="statusCard">
+        <layout class="QHBoxLayout" name="statusCardLayout">
+         <property name="spacing">16</property>
+         <property name="leftMargin">20</property>
+         <property name="topMargin">16</property>
+         <property name="rightMargin">20</property>
+         <property name="bottomMargin">16</property>
+         <item>
+          <widget class="QLabel" name="shieldIcon">
+           <property name="text">
+            <string>🛡️</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="statusTextLayout">
+           <property name="spacing">4</property>
+           <item>
+            <widget class="QLabel" name="statusTitle">
+             <property name="text">
+              <string>You Are Protected</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="statusDesc">
+             <property name="text">
+              <string>All security layers active. No threats detected.</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QWidget" name="scoreWidget" native="true">
+           <layout class="QVBoxLayout" name="scoreLayout">
+            <property name="spacing">2</property>
+            <property name="leftMargin">0</property>
+            <property name="topMargin">0</property>
+            <property name="rightMargin">0</property>
+            <property name="bottomMargin">0</property>
+            <item alignment="Qt::AlignCenter">
+             <widget class="QLabel" name="scoreLabel">
+              <property name="text">
+               <string>92%</string>
+              </property>
+             </widget>
+            </item>
+            <item alignment="Qt::AlignCenter">
+             <widget class="QLabel" name="scoreTitle">
+              <property name="text">
+               <string>PROTECTION</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="cardsRow">
+         <property name="spacing">40</property>
+        </layout>
+      </item>
+      <item>
+       <widget class="QFrame" name="shieldsCard">
+        <layout class="QVBoxLayout" name="shieldsCardLayout">
+         <property name="spacing">10</property>
+         <property name="leftMargin">16</property>
+         <property name="topMargin">12</property>
+         <property name="rightMargin">16</property>
+         <property name="bottomMargin">12</property>
+         <item>
+          <widget class="QLabel" name="shieldsTitle">
+           <property name="text">
+            <string>PROTECTION SHIELDS</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+           <layout class="QHBoxLayout" name="shieldsRow">
+            <property name="spacing">40</property>
+           </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+        <spacer name="contentStretch">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Expanding</enum>
+         </property>
+        </spacer>
+       </item>
+       </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <resources/>
+  <connections/>
+ </ui>

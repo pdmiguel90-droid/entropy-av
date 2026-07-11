@@ -1,0 +1,8 @@
+[Nemo Action]
+Name=Analyze with Entropy-AV
+Comment=Scan file with Entropy-AV signature and heuristic engine
+Exec=/usr/bin/entropy-av --scan-file %F
+Icon-Name=entropy-av
+Selection=Any
+Extensions=any
+Dependencies=entropy-av

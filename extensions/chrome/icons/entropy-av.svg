@@ -1,0 +1,32 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF4500"/>
+      <stop offset="60%" stop-color="#FF7300"/>
+      <stop offset="100%" stop-color="#FFAA00"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <circle cx="128" cy="128" r="118" fill="#0a0d14" stroke="#1e293b" stroke-width="2"/>
+  <!-- Concentric dashed circles -->
+  <circle cx="128" cy="128" r="90" fill="none" stroke="url(#g)" stroke-width="1.5" opacity="0.35" stroke-dasharray="4,4"/>
+  <circle cx="128" cy="128" r="60" fill="none" stroke="url(#g)" stroke-width="1.5" opacity="0.25" stroke-dasharray="3,4"/>
+  <!-- Stylized E path -->
+  <path d="M 72 66 L 178 66 L 162 96 L 104 96 L 104 114 L 156 114 L 140 142 L 104 142 L 104 160 L 178 160 L 162 190 L 72 190 Z"
+        fill="url(#g)"/>
+  <!-- Glowing nodes -->
+  <g fill="url(#g)" filter="url(#glow)">
+    <circle cx="62" cy="52" r="6"/>
+    <circle cx="192" cy="52" r="7"/>
+    <circle cx="208" cy="128" r="9"/>
+    <circle cx="192" cy="204" r="7"/>
+    <circle cx="62" cy="204" r="6"/>
+    <circle cx="128" cy="32" r="4" opacity="0.6"/>
+    <circle cx="202" cy="78" r="3.5" opacity="0.6"/>
+    <circle cx="78" cy="216" r="4" opacity="0.6"/>
+  </g>
+</svg>

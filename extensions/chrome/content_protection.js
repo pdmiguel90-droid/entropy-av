@@ -1,0 +1,1 @@
+../shared/content_protection.js

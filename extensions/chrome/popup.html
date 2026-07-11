@@ -1,0 +1,59 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <div id="header">
+      <div class="header-left">
+        <img src="icons/shield_ok.svg" id="shield-icon" alt="">
+        <span id="brand">Entropy-AV</span>
+      </div>
+      <div class="header-right">
+        <span id="status-badge" class="badge-safe">Activo</span>
+        <button id="options-btn" title="Configuración">⚙</button>
+      </div>
+    </div>
+
+    <div id="stats">
+      <div class="stat"><span class="stat-value" id="stat-scanned">0</span><span class="stat-label">Escaneados</span></div>
+      <div class="stat"><span class="stat-value" id="stat-clean">0</span><span class="stat-label">Seguros</span></div>
+      <div class="stat threat-stat"><span class="stat-value" id="stat-threats">0</span><span class="stat-label">Amenazas</span></div>
+    </div>
+
+    <div id="list-header">
+      <span>Actividad reciente</span>
+      <button id="clear-btn">Limpiar</button>
+    </div>
+
+    <div id="results-list"></div>
+
+    <div id="empty-state">
+      <img src="icons/shield_ok.svg" alt="">
+      <p>No hay actividad aún</p>
+      <p class="sub">Los archivos descargados aparecerán aquí</p>
+    </div>
+
+    <!-- Detail overlay -->
+    <div id="detail-overlay" class="hidden">
+      <div id="detail-panel">
+        <div id="detail-header">
+          <span id="detail-title">Detalles</span>
+          <button id="detail-close" title="Cerrar">✕</button>
+        </div>
+        <div id="detail-body"></div>
+      </div>
+    </div>
+
+    <div id="footer">
+      <span>Entropy-AV</span>
+      <a href="#" id="pause-link">Pausar protección</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

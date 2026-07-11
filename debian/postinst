@@ -1,0 +1,155 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# postinst script for entropyav
+# Installs native messaging host manifests and browser extensions
+
+set -e
+
+# Paths
+WRAPPER_PATH="/usr/lib/entropy-av/entropy-av-nmh-wrapper"
+HOST_MANIFEST_SRC="/usr/share/entropy-av/extensions/host/com.entropyav.scanner.json"
+EXT_BASE="/usr/share/entropy-av/extensions"
+
+# Ensure wrapper is executable
+chmod 755 "$WRAPPER_PATH" 2>/dev/null || true
+
+# ─── Install Native Messaging Host manifests system-wide ─────────────────────
+install_nmh_manifest() {
+    local dest_dir="$1"
+    if [ -d "$dest_dir" ] || mkdir -p "$dest_dir" 2>/dev/null; then
+        cp "$HOST_MANIFEST_SRC" "$dest_dir/com.entropyav.scanner.json" 2>/dev/null
+        echo "Installed native messaging host to $dest_dir"
+    fi
+}
+
+# Chrome/Chromium system-wide
+install_nmh_manifest "/etc/opt/chrome/native-messaging-hosts"
+install_nmh_manifest "/etc/chromium/native-messaging-hosts"
+
+# Firefox system-wide
+install_nmh_manifest "/usr/lib/mozilla/native-messaging-hosts"
+install_nmh_manifest "/usr/lib/firefox/native-messaging-hosts"
+
+# Thunderbird system-wide
+install_nmh_manifest "/usr/lib/thunderbird/native-messaging-hosts"
+
+# ─── Chrome/Chromium: Install extension via policy (system-wide) ─────────────
+install_chrome_policy() {
+    local policy_dir="$1"
+    if mkdir -p "$policy_dir" 2>/dev/null; then
+        cat > "$policy_dir/entropy-av.json" <<'EOF'
+{
+  "ExtensionInstallForcelist": [
+    "entropyav@entropyav.com;file:///usr/share/entropy-av/extensions/chrome"
+  ],
+  "ExtensionInstallAllowlist": [
+    "entropyav@entropyav.com"
+  ]
+}
+EOF
+        echo "Installed Chrome policy to $policy_dir"
+    fi
+}
+
+install_chrome_policy "/etc/opt/chrome/policies/managed"
+install_chrome_policy "/etc/chromium/policies/managed"
+
+# ─── Firefox: Install extension system-wide ──────────────────────────────────
+install_firefox_system_extension() {
+    local ext_dir="/usr/share/mozilla/extensions/{ec8030f7-c20a-464f-9b0e-13a3a9e97384}"
+    if mkdir -p "$ext_dir" 2>/dev/null; then
+        cp -r "$EXT_BASE/firefox" "$ext_dir/entropyav@example.com" 2>/dev/null
+        echo "Installed Firefox system extension to $ext_dir"
+    fi
+}
+install_firefox_system_extension
+
+# ─── Thunderbird: Install extension system-wide ──────────────────────────────
+install_thunderbird_system_extension() {
+    local ext_dir="/usr/share/mozilla/extensions/{3550f703-e582-4d05-9a08-453d09bdfdc6}"
+    if mkdir -p "$ext_dir" 2>/dev/null; then
+        cp -r "$EXT_BASE/thunderbird" "$ext_dir/entropyav-tb@example.com" 2>/dev/null
+        echo "Installed Thunderbird system extension to $ext_dir"
+    fi
+}
+install_thunderbird_system_extension
+
+# ─── Create user-level installer helper ──────────────────────────────────────
+USER_INSTALLER="/usr/bin/entropy-av-install-extensions"
+cat > "$USER_INSTALLER" <<'HELPER_EOF'
+#!/bin/bash
+# entropy-av-install-extensions - User-level browser extension installer
+# Run this as your user (not root) to install extensions in your profile
+
+set -e
+
+EXT_BASE="/usr/share/entropy-av/extensions"
+HOST_MANIFEST_SRC="$EXT_BASE/host/com.entropyav.scanner.json"
+
+echo "Entropy-AV Browser Extension Installer"
+echo "======================================"
+echo ""
+
+install_user_nmh() {
+    local browser="$1"
+    local dest_dir="$2"
+    mkdir -p "$dest_dir"
+    cp "$HOST_MANIFEST_SRC" "$dest_dir/com.entropyav.scanner.json"
+    echo "  ✓ Native messaging host installed for $browser"
+}
+
+# Chrome/Chromium
+for chrome_dir in \
+    "$HOME/.config/google-chrome/NativeMessagingHosts" \
+    "$HOME/.config/chromium/NativeMessagingHosts"; do
+    if [ -d "$(dirname "$chrome_dir")" ]; then
+        install_user_nmh "Chrome/Chromium" "$chrome_dir"
+    fi
+done
+
+# Firefox
+for ff_dir in \
+    "$HOME/.mozilla/native-messaging-hosts" \
+    "$HOME/.config/firefox/native-messaging-hosts"; do
+    if [ -d "$(dirname "$ff_dir")" ] || [ -f "$HOME/.mozilla/firefox/profiles.ini" ]; then
+        install_user_nmh "Firefox" "$ff_dir"
+    fi
+done
+
+# Thunderbird
+for tb_dir in \
+    "$HOME/.thunderbird/native-messaging-hosts" \
+    "$HOME/.config/thunderbird/native-messaging-hosts"; do
+    if [ -d "$(dirname "$tb_dir")" ] || [ -f "$HOME/.thunderbird/profiles.ini" ]; then
+        install_user_nmh "Thunderbird" "$tb_dir"
+    fi
+done
+
+echo ""
+echo "Native messaging hosts installed for detected browsers."
+echo ""
+echo "To complete extension installation:"
+echo "  Chrome/Chromium: Open chrome://extensions, enable Developer mode,"
+echo "                   click 'Load unpacked', select: $EXT_BASE/chrome"
+echo "  Firefox:         Open about:debugging#/runtime/this-firefox,"
+echo "                   click 'Load Temporary Add-on', select: $EXT_BASE/firefox/manifest.json"
+echo "  Thunderbird:     Open about:debugging#/runtime/this-thunderbird,"
+echo "                   click 'Load Temporary Add-on', select: $EXT_BASE/thunderbird/manifest.json"
+echo ""
+echo "System-wide extensions were also installed during package setup."
+echo "They should appear automatically on next browser restart."
+HELPER_EOF
+
+chmod 755 "$USER_INSTALLER"
+echo "Created user installer: $USER_INSTALLER"
+
+# ─── Update desktop database ─────────────────────────────────────────────────
+update-desktop-database /usr/share/applications 2>/dev/null || true
+update-desktop-database /usr/local/share/applications 2>/dev/null || true
+
+echo ""
+echo "Entropy-AV installation complete."
+echo "Run 'entropy-av-install-extensions' as your user for browser integration."
+echo ""
+
+exit 0

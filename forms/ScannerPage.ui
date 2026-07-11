@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
+<ui version="4.0">
+ <class>ScannerPage</class>
+ <widget class="QWidget" name="ScannerPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>25</number>
+   </property>
+   <property name="topMargin">
+    <number>25</number>
+   </property>
+   <property name="rightMargin">
+    <number>25</number>
+   </property>
+   <property name="bottomMargin">
+    <number>25</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="titleLabel">
+   <property name="styleSheet">
+       <string notr="true">font-size: 18px; font-weight: bold;</string>
+      </property>
+      <property name="text">
+       <string>Security Scanner</string>
+      </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="scanOptionsLayout">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+    </layout>
+   </item>
+   <item>
+     <widget class="QWidget" name="scanProgressContainer" native="true">
+     <layout class="QVBoxLayout" name="progressLayout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <property name="leftMargin">
+       <number>10</number>
+      </property>
+      <property name="topMargin">
+       <number>20</number>
+      </property>
+      <property name="rightMargin">
+       <number>10</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <item>
+        <widget class="QLabel" name="scanStatusLabel">
+         <property name="styleSheet">
+          <string notr="true">font-size: 13px; font-weight: bold;</string>
+         </property>
+         <property name="text">
+         <string>Ready to scan</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QProgressBar" name="scanProgressBar">
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>10</height>
+         </size>
+        </property>
+         <property name="styleSheet">
+          <string notr="true">QProgressBar { border-radius: 5px; border: none; min-height: 10px; } QProgressBar::chunk { border-radius: 5px; }</string>
+         </property>
+        <property name="value">
+         <number>0</number>
+        </property>
+        <property name="textVisible">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="statsAndCancelLayout">
+        <item>
+          <widget class="QLabel" name="scanStatsLabel">
+           <property name="styleSheet">
+            <string notr="true">font-size: 11px;</string>
+           </property>
+          <property name="text">
+           <string>Files: 0 | Threats: 0</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+          <widget class="QPushButton" name="cancelScanBtn">
+           <property name="minimumSize">
+            <size>
+             <width>100</width>
+             <height>28</height>
+            </size>
+           </property>
+          <property name="text">
+           <string>Cancel Scan</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+     <widget class="QGroupBox" name="devicesGroupBox">
+      <property name="styleSheet">
+       <string notr="true">QGroupBox { font-size: 12px; font-weight: bold; margin-top: 10px; padding-top: 15px; } QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 3px; }</string>
+      </property>
+     <property name="title">
+      <string>Removable Devices</string>
+     </property>
+     <layout class="QVBoxLayout" name="devicesLayout">
+      <item>
+        <widget class="QListWidget" name="deviceList">
+         <property name="styleSheet">
+          <string notr="true">border: none; border-radius: 4px;</string>
+         </property>
+        </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="deviceButtonsLayout">
+        <item>
+          <widget class="QPushButton" name="refreshDevicesBtn">
+           <property name="text">
+            <string>Refresh List</string>
+           </property>
+         </widget>
+        </item>
+        <item>
+          <widget class="QPushButton" name="mountDeviceBtn">
+           <property name="text">
+            <string>Mount Device</string>
+           </property>
+         </widget>
+        </item>
+        <item>
+          <widget class="QPushButton" name="extractDeviceBtn">
+           <property name="text">
+            <string>Safely Extract</string>
+           </property>
+          </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_2">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
+<ui version="4.0">
+ <class>AboutPage</class>
+ <widget class="QWidget" name="AboutPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">0</property>
+   <property name="leftMargin">25</property>
+   <property name="topMargin">25</property>
+   <property name="rightMargin">25</property>
+   <property name="bottomMargin">25</property>
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="aboutTab">
+      <attribute name="title">
+       <string>About</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="aboutTabLayout">
+       <property name="spacing">0</property>
+       <property name="leftMargin">0</property>
+       <property name="topMargin">0</property>
+       <property name="rightMargin">0</property>
+       <property name="bottomMargin">0</property>
+       <item>
+        <widget class="QScrollArea" name="scrollArea">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents">
+          <layout class="QVBoxLayout" name="scrollLayout">
+           <property name="spacing">15</property>
+           <property name="leftMargin">0</property>
+           <property name="topMargin">0</property>
+           <property name="rightMargin">0</property>
+           <property name="bottomMargin">25</property>
+           <item>
+            <widget class="QLabel" name="bannerLabel">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>100</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>160</height>
+              </size>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QWidget" name="contentWidget" native="true">
+             <layout class="QVBoxLayout" name="contentLayout">
+              <property name="spacing">12</property>
+              <property name="leftMargin">25</property>
+              <property name="topMargin">10</property>
+              <property name="rightMargin">25</property>
+              <property name="bottomMargin">0</property>
+              <item>
+               <widget class="QLabel" name="titleLabel">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 18px; font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>About Entropy-AV</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="aboutText">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 12px; line-height: 1.6;</string>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+                <property name="text">
+                 <string/>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="techTitle">
+                <property name="styleSheet">
+                 <string notr="true">font-size: 14px; font-weight: bold; margin-top: 8px;</string>
+                </property>
+                <property name="text">
+                 <string>Technologies</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="techLayout">
+                <property name="spacing">6</property>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="verticalSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="helpTab">
+      <attribute name="title">
+       <string>Help</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="helpTabLayout">
+       <property name="spacing">0</property>
+       <property name="leftMargin">0</property>
+       <property name="topMargin">0</property>
+       <property name="rightMargin">0</property>
+       <property name="bottomMargin">0</property>
+       <item>
+        <widget class="QTextEdit" name="helpEdit">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Entropy-AV Web Protection",
+  "version": "1.4",
+  "description": "Protección contra descargas maliciosas, URLs peligrosas, phishing y resultados de búsqueda con rating de seguridad.",
+  "permissions": [
+    "downloads",
+    "nativeMessaging",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_protection.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/entropy-av.svg",
+      "96": "icons/entropy-av.svg"
+    },
+    "default_title": "Entropy-AV Web Protection"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "48": "icons/entropy-av.svg",
+    "96": "icons/entropy-av.svg"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0pKLGjmY3F0vFJK6mS4HjV8K1HJ0Y4H3L8aZO7F5p4tD6nVx2bRcG1C9zWlW0FTKmHhRYhMDNZLm7dC1hJFrRBKJLlHyLYp3Mb4LJC8xg7WQzJzTkPjh2vGJNRaHcYZFhVzFLJG5bQ4F6g0SToPRL3U0D6cBXYCEbZWfqLJM4ePpFqZArW7kCdhkH0NxMGe3UGoCwXk5gRnVGhCQsMKCi0DKhSZ5AjbZ7WY6FlJN2QjZmBvpjTtn2C0PczWTKsXfN9u49JSRXLsVqnOjDZNRuxhItpBFpCx2IlmI5J3GS2MgKjGxYkGAeVxX1rxI5GBNCbjJSzPHuUHnFnk0o0CQIDAQAB"
+}
