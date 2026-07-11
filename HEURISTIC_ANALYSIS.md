@@ -1,4 +1,4 @@
-# Análisis de Heurística - SentinelX
+# Análisis de Heurística - Entropy AV
 
 ## 📊 Estado Actual de la Implementación
 
