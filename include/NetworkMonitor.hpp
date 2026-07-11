@@ -49,6 +49,7 @@ public:
     void loadWhitelist();
     void whitelistProcess(const QString &processName);
     void unwhitelistProcess(const QString &processName);
+    void clearAlertsForProcess(const QString &processName);
     bool isWhitelisted(const QString &processName) const;
 
     bool hasActiveAnomalies() const { return !m_recentAlerts.isEmpty(); }

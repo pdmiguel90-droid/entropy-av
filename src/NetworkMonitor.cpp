@@ -137,6 +137,19 @@ void NetworkMonitor::whitelistProcess(const QString &processName) {
     }
 }
 
+void NetworkMonitor::clearAlertsForProcess(const QString &processName) {
+    bool hadAnomalies = hasActiveAnomalies();
+    m_recentAlerts.erase(
+        std::remove_if(m_recentAlerts.begin(), m_recentAlerts.end(),
+            [&](const AnomalyAlert &a) {
+                return a.processName == processName &&
+                       a.type != AnomalyAlert::CloudVerifiedMalicious;
+            }),
+        m_recentAlerts.end());
+    if (hadAnomalies && !hasActiveAnomalies())
+        emit anomaliesCleared();
+}
+
 void NetworkMonitor::unwhitelistProcess(const QString &processName) {
     m_knownProcesses.remove(processName);
     auto &s = SettingsManager::instance();

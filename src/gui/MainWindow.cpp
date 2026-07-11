@@ -466,6 +466,7 @@ MainWindow::MainWindow(SignatureDatabase &db, QWidget *parent)
       QAction *markSafe = menu.addAction(tr("Mark '%1' as Safe Process").arg(processName));
       connect(markSafe, &QAction::triggered, this, [processName]() {
         NetworkMonitor::instance().whitelistProcess(processName);
+        NetworkMonitor::instance().clearAlertsForProcess(processName);
       });
       menu.exec(list->mapToGlobal(pos));
     });
@@ -841,19 +842,21 @@ void MainWindow::setupConnections() {
   updateQuarantineBadge();
 }
 
-static QPixmap renderSidebarPixmap(const QString &iconPath, int badgeSize = 0) {
+static QPixmap renderSidebarPixmap(const QString &iconPath, bool showBadge = false,
+                                   int alpha = 255) {
   QSvgRenderer rdr(iconPath);
   QPixmap pm(26, 26);
   pm.fill(Qt::transparent);
   QPainter p(&pm);
   p.setRenderHint(QPainter::Antialiasing);
   rdr.render(&p, QRect(1, 0, 22, 22));
-  if (badgeSize > 0) {
-    int x = 15, y = 0, diam = badgeSize;
-    p.setBrush(QColor("#e74c3c"));
-    p.setPen(QPen(Qt::white, 1.5));
-    int r = diam / 3;
-    p.drawRoundedRect(x, y, diam, diam, r, r);
+  if (showBadge) {
+    int diam = 10, x = 26 - diam - 1, y = 0;
+    QColor bg("#e74c3c");
+    bg.setAlpha(alpha);
+    p.setBrush(bg);
+    p.setPen(QPen(QColor(255, 255, 255, alpha), 1.5));
+    p.drawRoundedRect(x, y, diam, diam, diam / 3, diam / 3);
   }
   p.end();
   return pm;
@@ -870,24 +873,23 @@ void MainWindow::setSidebarBadge(int index, bool show) {
   else
     m_sidebarBadges.remove(index);
 
-  int size = show ? 10 : 0;
-  item->setIcon(QIcon(renderSidebarPixmap(iconPath, size)));
+  item->setIcon(QIcon(renderSidebarPixmap(iconPath, show)));
 
-  // Start/stop pulse timer
+  // Start/stop pulse timer (alpha fade instead of size change)
   if (!m_sidebarBadges.isEmpty()) {
     if (!m_badgePulseTimer) {
       m_badgePulseTimer = new QTimer(this);
       m_badgePulseTimer->setInterval(700);
       connect(m_badgePulseTimer, &QTimer::timeout, this, [this]() {
-        static bool big = false;
-        big = !big;
-        int size = big ? 12 : 10;
+        static bool dim = false;
+        dim = !dim;
+        int alpha = dim ? 160 : 255;
         for (int idx : m_sidebarBadges) {
           auto *it = ui->sidebarList->item(idx);
           if (!it) continue;
           QString path = m_sidebarIconPaths.value(idx);
           if (path.isEmpty()) continue;
-          it->setIcon(QIcon(renderSidebarPixmap(path, size)));
+          it->setIcon(QIcon(renderSidebarPixmap(path, true, alpha)));
         }
       });
     }
@@ -985,6 +987,7 @@ void MainWindow::addNotification(const QString &title, const QString &desc,
               .arg(tm.color("success"), adjustColor(tm.color("success"), 0.85)));
       connect(safeBtn, &QPushButton::clicked, this, [this, actionData, item]() {
         NetworkMonitor::instance().whitelistProcess(actionData);
+        NetworkMonitor::instance().clearAlertsForProcess(actionData);
         item->deleteLater();
         m_unreadCount = qMax(0, m_unreadCount - 1);
         updateNotifBadge();
@@ -1012,6 +1015,11 @@ void MainWindow::addNotification(const QString &title, const QString &desc,
 
   m_unreadCount++;
   updateNotifBadge();
+
+  // Auto-show the popup when a notification arrives
+  QPoint btnPos = m_notifBell->mapToGlobal(QPoint(0, m_notifBell->height()));
+  m_notifPopup->move(btnPos.x() - m_notifPopup->width() + m_notifBell->width(), btnPos.y());
+  m_notifPopup->show();
 }
 
 void MainWindow::clearNotifs() {
