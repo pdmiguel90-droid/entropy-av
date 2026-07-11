@@ -14,6 +14,38 @@
 #include <QSqlQuery>
 #include <QtConcurrent>
 
+namespace {
+
+qint64 getProcessStartTime(int pid) {
+  QFile f(QStringLiteral("/proc/%1/stat").arg(pid));
+  if (!f.open(QIODevice::ReadOnly))
+    return -1;
+  QByteArray data = f.readAll();
+  f.close();
+
+  // Field 2 (comm) is in parentheses and may contain spaces/parens.
+  // Find the last ')' and skip the following space.
+  int lastParen = data.lastIndexOf(')');
+  if (lastParen < 0)
+    return -1;
+  int pos = lastParen + 2; // skip ") "
+  // Fields 3 through 21 precede field 22 (starttime).
+  // We need to skip 19 more fields (fields 3-21 = 19 fields).
+  int fieldCount = 0;
+  while (pos < data.size() && fieldCount < 19) {
+    if (data[pos] == ' ') {
+      ++fieldCount;
+    }
+    ++pos;
+  }
+  if (fieldCount < 19)
+    return -1;
+  // pos now points at field 22 (starttime)
+  return data.mid(pos).trimmed().toLongLong();
+}
+
+} // anonymous namespace
+
 NetworkMonitor& NetworkMonitor::instance() {
     static NetworkMonitor s_instance;
     return s_instance;
@@ -249,10 +281,11 @@ void NetworkMonitor::checkAnomalies(const QList<NetworkConnection> &newConns) {
                 emit anomalyDetected(alert);
             }
 
-            // Launch automatic cloud + integrity verification
-            verifyProcessAsync(conn.processName, conn.pid);
+            // Capture start time to detect PID recycling in async verification
+            qint64 startTime = getProcessStartTime(conn.pid);
 
-            continue; // skip other checks for unknown
+            // Launch automatic cloud + integrity verification
+            verifyProcessAsync(conn.processName, conn.pid, startTime);
         }
 
         // Alert 2: Process connecting to a new remote IP it hasn't seen before
@@ -366,12 +399,22 @@ void NetworkMonitor::cleanupStaleRemotes() {
   }
 }
 
-void NetworkMonitor::verifyProcessAsync(const QString &processName, int pid) {
+void NetworkMonitor::verifyProcessAsync(const QString &processName, int pid,
+                                        qint64 expectedStartTime) {
     QString key = QString("%1:%2").arg(processName).arg(pid);
     if (m_pendingVerifications.contains(key)) return;
     m_pendingVerifications.insert(key);
 
-    auto result = QtConcurrent::run([this, processName, pid, key]() {
+    auto result = QtConcurrent::run([this, processName, pid, key, expectedStartTime]() {
+        // PID recycling check: if the start time doesn't match, the original
+        // process has exited and this PID belongs to a different process.
+        if (expectedStartTime > 0 && getProcessStartTime(pid) != expectedStartTime) {
+            QMetaObject::invokeMethod(this, [this, key]() {
+                m_pendingVerifications.remove(key);
+            }, Qt::QueuedConnection);
+            return;
+        }
+
         QString exePath = ProcessMonitor::getExecutablePath(pid);
         if (exePath.isEmpty()) {
             QMetaObject::invokeMethod(this, [this, key]() {

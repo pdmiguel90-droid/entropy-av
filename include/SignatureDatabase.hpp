@@ -53,7 +53,7 @@ public:
 
 private:
   bool loadFileInto(SignatureDatabaseData &data, const QString &path);
-  bool loadStreamInto(SignatureDatabaseData &data, QTextStream &in);
+  bool loadStreamInto(SignatureDatabaseData &data, QTextStream &in, const QString &sourceFile = QString());
   int loadInto(SignatureDatabaseData &data, const QString &dirPath);
   void swapData(SignatureDatabaseData &&newData);
   void clearData(SignatureDatabaseData &data);

@@ -167,7 +167,29 @@ QDateTime IntegrityBaseline::lastPackageManagerActivity() const {
   return latest;
 }
 
+static bool packageManagerRunning() {
+  // Check for active package manager lock files
+  static const QStringList lockFiles = {
+    "/var/lib/dpkg/lock-frontend",
+    "/var/lib/dpkg/lock",
+    "/var/lib/apt/lists/lock",
+    "/var/cache/apt/archives/lock",
+    "/var/lib/pacman/db.lck",
+    "/var/lib/rpm/.rpm.lock",
+    "/var/lib/dnf/lock",
+    "/var/lib/zypp/lock"
+  };
+  for (const QString &lk : lockFiles) {
+    if (QFileInfo::exists(lk))
+      return true;
+  }
+  return false;
+}
+
 bool IntegrityBaseline::isInMaintenanceWindow() const {
+  if (packageManagerRunning())
+    return true;
+
   QDateTime pmTime = lastPackageManagerActivity();
   if (!pmTime.isValid())
     return false;

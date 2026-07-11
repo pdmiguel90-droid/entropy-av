@@ -266,15 +266,13 @@ chrome.downloads.onChanged.addListener((delta) => {
 });
 
 // ─── Suspicious URL check ─────────────────────────────────────────────────────
-const SUSPICIOUS_EXTS = /\.(exe|msi|bat|cmd|ps1|vbs|js|jar|scr|pif|hta|com)(\?.*)?$/i;
+// All URL threat rules are centralized in the C++ native host.
 
 chrome.downloads.onCreated.addListener((downloadItem) => {
   if (!settings.checkSuspiciousUrls || paused) return;
-  if (SUSPICIOUS_EXTS.test(downloadItem.url)) {
-    sendToHost({ command: "check_url", url: downloadItem.url });
-    chrome.downloads.pause(downloadItem.id);
-    setTimeout(() => { chrome.downloads.resume(downloadItem.id); }, 3000);
-  }
+  sendToHost({ command: "check_url", url: downloadItem.url });
+  chrome.downloads.pause(downloadItem.id);
+  setTimeout(() => { chrome.downloads.resume(downloadItem.id); }, 3000);
 });
 
 // ─── Settings change listener ─────────────────────────────────────────────────

@@ -74,6 +74,20 @@ function connectNativeHost() {
 }
 
 function handleNativeResponse(response) {
+  if (response.command === "phishing_result") {
+    if (response.threatDetected) {
+      var reasons = (response.reasons || []).join("; ");
+      addResult("Correo: " + (response.subject || ""), true,
+                response.threatName + (reasons ? " (" + reasons + ")" : ""));
+      if (response.suspiciousAttachments && response.suspiciousAttachments.length > 0) {
+        response.suspiciousAttachments.forEach(function(filename) {
+          addResult("Adjunto: " + filename, true, "Extensión peligrosa");
+        });
+      }
+    }
+    updateBadge();
+    return;
+  }
   if (response.threatDetected) {
     addResult(response.filePath || response.url, true,
               response.threatName, response.url);
@@ -129,23 +143,9 @@ browser.downloads.onChanged.addListener((delta) => {
   }
 });
 
-// ─── Phishing & attachment scanner ────────────────────────────────────────────
-const PHISHING_INDICATORS = [
-  /verify\s+your\s+account/i,
-  /click\s+here\s+to\s+confirm/i,
-  /suspend(ed)?\s+account/i,
-  /urgent.*action\s+required/i,
-  /your\s+password\s+has\s+expired/i,
-  /login\s+attempt\s+from\s+unknown/i,
-  /congratulations.*won/i,
-  /nigeria/i,
-  /western\s+union/i
-];
-
-const SUSPICIOUS_EXTENSIONS = [
-  ".exe", ".msi", ".bat", ".cmd", ".ps1", ".vbs",
-  ".js", ".jar", ".scr", ".pif", ".com", ".hta"
-];
+// ─── Email analysis via C++ ─────────────────────────────────────────────────
+// All phishing & attachment rules are centralized in the C++ native host.
+// The extension serves as a lightweight bridge.
 
 if (browser.messageDisplay) {
   browser.messageDisplay.onMessageDisplayed.addListener(async (tab, message) => {
@@ -153,45 +153,30 @@ if (browser.messageDisplay) {
     try {
       const full = await browser.messages.getFull(message.id);
       let bodyText = "";
+      let attachments = [];
 
-      function extractBody(part) {
+      function extractParts(part) {
         if (part.body) bodyText += part.body;
-        if (part.parts) part.parts.forEach(extractBody);
-      }
-      extractBody(full);
-
-      // 1. Phishing detection
-      const phishingHit = PHISHING_INDICATORS.find(p => p.test(bodyText));
-      if (phishingHit) {
-        sendToHost({
-          command: "check_phishing",
-          url: "email_body",
-          subject: message.subject,
-          from: message.author,
-          snippet: bodyText.substring(0, 200)
-        });
-        addResult(`Correo: ${message.subject}`, true, "Phishing detectado");
-      }
-
-      // 2. Suspicious attachments
-      if (full.parts) {
-        function checkAttachments(part) {
-          if (part.headers && part.headers["content-disposition"]) {
-            const disp = part.headers["content-disposition"].join(" ");
-            const match = disp.match(/filename[^;=\n]*=([^;\n]*)/i);
-            if (match) {
-              const filename = match[1].replace(/['"]/g, "").trim();
-              const ext = filename.substring(filename.lastIndexOf(".")).toLowerCase();
-              if (SUSPICIOUS_EXTENSIONS.includes(ext)) {
-                addResult(`Adjunto: ${filename}`, true, "Extensión peligrosa");
-                sendToHost({ command: "log_suspicious_attachment", filename, messageId: message.id });
-              }
-            }
+        if (part.headers && part.headers["content-disposition"]) {
+          const disp = part.headers["content-disposition"].join(" ");
+          const match = disp.match(/filename[^;=\n]*=([^;\n]*)/i);
+          if (match) {
+            const filename = match[1].replace(/['"]/g, "").trim();
+            attachments.push(filename);
           }
-          if (part.parts) part.parts.forEach(checkAttachments);
         }
-        checkAttachments(full);
+        if (part.parts) part.parts.forEach(extractParts);
       }
+      extractParts(full);
+
+      // Forward everything to C++ for analysis
+      sendToHost({
+        command: "check_email",
+        subject: message.subject,
+        from: message.author,
+        body: bodyText.substring(0, 5000),
+        attachments: attachments
+      });
     } catch (e) {
       console.error("Entropy-AV TB: Error analyzing message:", e);
     }

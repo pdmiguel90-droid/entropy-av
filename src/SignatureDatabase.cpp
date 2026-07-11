@@ -83,18 +83,37 @@ bool SignatureDatabase::loadFileInto(SignatureDatabaseData &data,
     if (file.open(QIODevice::ReadOnly)) {
       file.seek(512);
       QTextStream in(&file);
-      return loadStreamInto(data, in);
+      return loadStreamInto(data, in, path);
     }
     return false;
   }
 
   QTextStream in(&file);
-  return loadStreamInto(data, in);
+  return loadStreamInto(data, in, path);
 }
 
 bool SignatureDatabase::loadStreamInto(SignatureDatabaseData &data,
-                                        QTextStream &in) {
+                                        QTextStream &in,
+                                        const QString &sourceFile) {
   int loaded = 0;
+
+  // Derive OS hints from the source filename once
+  QString srcLower = QFileInfo(sourceFile).fileName().toLower();
+  bool srcHintsWin = srcLower.contains("win");
+  bool srcHintsLinux = srcLower.contains("linux") || srcLower.contains("unix");
+  bool srcHintsMac = srcLower.contains("macos") || srcLower.contains("osx");
+
+  auto tagByOS = [&](const QString &name) {
+    QString nLower = name.toLower();
+    if (srcHintsWin || nLower.startsWith("win.")) {
+      data.winCount++;
+    } else if (srcHintsLinux || nLower.startsWith("linux.") || nLower.startsWith("unix.")) {
+      data.linuxCount++;
+    } else if (srcHintsMac || nLower.startsWith("macos.") || nLower.startsWith("osx.")) {
+      data.macosCount++;
+    }
+  };
+
   while (!in.atEnd()) {
     QString line = in.readLine().trimmed();
     if (line.isEmpty() || line.startsWith("#"))
@@ -118,6 +137,7 @@ bool SignatureDatabase::loadStreamInto(SignatureDatabaseData &data,
 
       if (!cleanName.isEmpty()) {
         data.hashDb.insert(hash, cleanName);
+        tagByOS(cleanName);
         loaded++;
       }
       continue;
@@ -167,6 +187,7 @@ bool SignatureDatabase::loadStreamInto(SignatureDatabaseData &data,
           if (c.isPrint())
             cleanName.append(c);
         data.automaton.addLdbSignature(cleanName, logic, ldbPatterns);
+        tagByOS(cleanName);
         loaded++;
       }
     }

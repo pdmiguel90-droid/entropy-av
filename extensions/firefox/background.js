@@ -260,18 +260,13 @@ browser.downloads.onChanged.addListener((delta) => {
 });
 
 // ─── Suspicious URL scanner via webRequest ────────────────────────────────────
-const SUSPICIOUS_PATTERNS = [
-  /\.exe$/i, /\.msi$/i, /\.bat$/i, /\.cmd$/i, /\.ps1$/i,
-  /\.vbs$/i, /\.jar$/i, /\.scr$/i, /\.pif$/i, /\.com$/i,
-  /phish/i, /malware/i, /exploit/i, /hack/i
-];
+// All URL threat rules are centralized in the C++ native host.
+// The extension forwards every request for analysis — no local filtering.
 
 browser.webRequest.onBeforeRequest.addListener(
   (details) => {
     if (!settings.checkSuspiciousUrls || paused) return;
-    if (SUSPICIOUS_PATTERNS.some(p => p.test(details.url))) {
-      sendToHost({ command: "check_url", url: details.url });
-    }
+    sendToHost({ command: "check_url", url: details.url });
   },
   { urls: ["<all_urls>"] }
 );

@@ -66,7 +66,7 @@ private:
     bool isLocalAddress(const QString &ip) const;
     bool isSuspiciousPort(int port, const QString &protocol) const;
     bool isProcessKnown(const QString &processName) const;
-    void verifyProcessAsync(const QString &processName, int pid);
+    void verifyProcessAsync(const QString &processName, int pid, qint64 expectedStartTime = 0);
 
     QTimer* m_timer;
     QTimer m_remotesCleanupTimer;
